@@ -120,6 +120,7 @@ body.full .rb{display:inline}
 .pipright{flex:1;min-width:230px}
 .yaypop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:65;font-size:clamp(60px,18vw,120px);font-weight:900;color:#fff;
   -webkit-text-stroke:3px #8e5cff;text-shadow:0 6px 0 #8e5cff;pointer-events:none;animation:yay 1s ease-out forwards}
+.yaypop.long{width:90vw;text-align:center;font-size:clamp(34px,10vw,70px);line-height:1.1;-webkit-text-stroke:2px #8e5cff;text-shadow:0 4px 0 #8e5cff;animation-duration:2.2s}
 @keyframes yay{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(5deg);opacity:1}70%{transform:translate(-50%,-60%) scale(1) rotate(0);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
 .prize .lock{font-size:64px;text-align:center;line-height:1.1;margin-top:6px}
 .prize.open .lock{animation:wiggle 1s ease-in-out infinite}
@@ -421,6 +422,13 @@ function sayYay(text){
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
+var CHEER_TEXT="Yeah, Audrey, you did it!";
+var cheerSayTimer=null;
+/* say the cheer AFTER the whoosh + jingle so they do not clash */
+function cheerSay(level){
+  clearTimeout(cheerSayTimer);
+  cheerSayTimer=setTimeout(function(){sayYay(CHEER_TEXT);},level===3?1400:level===2?1100:850);
+}
 function confetti(n){
   var bits=["🎉","⭐","🌟","🎈","💖","🦴","🌈","✨","🐾"];
   for(var i=0;i<n;i++){
@@ -435,9 +443,9 @@ function confetti(n){
     (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},5200);})(s);
   }
 }
-function yayPop(text){
-  var y=document.createElement("div");y.className="yaypop";y.setAttribute("aria-hidden","true");y.textContent=text;
-  document.body.appendChild(y);setTimeout(function(){if(y.parentNode)y.parentNode.removeChild(y);},1100);
+function yayPop(text,long){
+  var y=document.createElement("div");y.className="yaypop"+(long?" long":"");y.setAttribute("aria-hidden","true");y.textContent=text;
+  document.body.appendChild(y);setTimeout(function(){if(y.parentNode)y.parentNode.removeChild(y);},long?2300:1100);
 }
 var toastTimer=null;
 function toast(text){
@@ -545,14 +553,14 @@ function toggle(cid,d){
   puff();whoosh();
   if(full&&!state.weekCelebrated){
     state.weekCelebrated=true;save();
-    cheer(3);sayYay("Hooray! You did it, Audrey!");confetti(90);yayPop("🌈 YAY! 🌈");
+    cheer(3);cheerSay(3);confetti(90);yayPop("🌈 "+CHEER_TEXT+" 🌈",true);
     showModal('<div class="huge">🌈🎁🌈</div><h2>You did it, Audrey!</h2><p style="font-size:22px;font-weight:800">Every star is filled! Pip is super fluffy and your stars are a rainbow!</p><p style="font-size:24px;font-weight:900;color:#8e5cff">🎁 Your prize is open:<br>'+esc(state.prizeText||"a surprise")+'</p><button class="btn green" id="yay">Hooray! 🎉</button>');
     $("yay").onclick=closeModal;
   }else if(dayNow){
-    cheer(2);sayYay("Yay! "+FULL[d]+" is done!");confetti(55);yayPop("YAY!");
+    cheer(2);cheerSay(2);confetti(55);yayPop(CHEER_TEXT,true);
     toast("🏅 "+FULL[d]+" is all done! Great job!");
   }else{
-    cheer(1);sayYay("Yay!");confetti(22);yayPop("Yay!");
+    cheer(1);cheerSay(1);confetti(22);yayPop(CHEER_TEXT,true);
   }
 }
 
