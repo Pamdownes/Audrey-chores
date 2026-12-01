@@ -133,6 +133,17 @@ body.full .rb{display:inline}
  60%{transform:translate(-50%,-50%) scale(1) rotate(0)}
  78%{transform:translate(-50%,-53%) scale(1);opacity:1}
  100%{transform:translate(-50%,-70%) scale(1);opacity:0}}
+.heartpop{position:fixed;left:50%;top:62%;z-index:66;width:min(60vw,280px);height:min(60vw,280px);pointer-events:none;
+  transform:translate(-50%,-50%) scale(0);opacity:0;animation:heartup 2s ease-out forwards}
+.heartpop svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 6px rgba(226,59,78,.35))}
+.heartpop .beat{transform-box:fill-box;transform-origin:center;animation:beat .45s ease-in-out infinite alternate}
+@keyframes beat{from{transform:scale(.94)}to{transform:scale(1.08)}}
+@keyframes heartup{0%{transform:translate(-50%,-30%) scale(.1) rotate(-8deg);opacity:0}
+ 15%{transform:translate(-50%,-55%) scale(1.15) rotate(5deg);opacity:1}
+ 30%{transform:translate(-50%,-70%) scale(.95) rotate(-3deg)}
+ 45%{transform:translate(-50%,-85%) scale(1.2) rotate(3deg)}
+ 60%{transform:translate(-50%,-105%) scale(1) rotate(-2deg);opacity:1}
+ 100%{transform:translate(-50%,-190%) scale(1.25) rotate(4deg);opacity:0}}
 @keyframes yay{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(5deg);opacity:1}70%{transform:translate(-50%,-60%) scale(1) rotate(0);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
 .prize .lock{font-size:64px;text-align:center;line-height:1.1;margin-top:6px}
 .prize.open .lock{animation:wiggle 1s ease-in-out infinite}
@@ -502,6 +513,14 @@ function dogPop(){
   var d=document.createElement("div");d.className="dogpop";d.setAttribute("aria-hidden","true");d.innerHTML=dogSvg(DOGS[i]);
   document.body.appendChild(d);
   setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},2300);
+  setTimeout(heartPop,700);
+}
+/* ---------- big heart that floats out after the dog ---------- */
+var HEART_SVG='<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g class="beat"><defs><radialGradient id="hg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ff8fa8"/><stop offset=".55" stop-color="#ff3f6c"/><stop offset="1" stop-color="#d81e4d"/></radialGradient></defs><path d="M100 168 C20 110 4 70 4 48 C4 22 24 6 50 6 C72 6 90 18 100 38 C110 18 128 6 150 6 C176 6 196 22 196 48 C196 70 180 110 100 168 Z" fill="url(#hg)" stroke="#b3123c" stroke-width="5" stroke-linejoin="round"/><ellipse cx="55" cy="45" rx="17" ry="25" transform="rotate(40 55 45)" fill="#fff" opacity=".75"/><circle cx="36" cy="75" r="6" fill="#fff" opacity=".7"/></g></svg>';
+function heartPop(){
+  var h=document.createElement("div");h.className="heartpop";h.setAttribute("aria-hidden","true");h.innerHTML=HEART_SVG;
+  document.body.appendChild(h);
+  setTimeout(function(){if(h.parentNode)h.parentNode.removeChild(h);},2100);
 }
 var toastTimer=null;
 function toast(text){
